@@ -1,5 +1,7 @@
 # User Workflows and Guides
 
+**Language:** English | [Dansk](../da/frontend/user-workflows.md)
+
 This document provides step-by-step guides for common tasks in the NextQuestionnaire application, organized by user role.
 
 ## Table of Contents

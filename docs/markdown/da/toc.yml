@@ -1,0 +1,30 @@
+- name: Kom godt i gang
+  items:
+  - name: Teknisk oversigt
+    href: frontend/index.md
+  - name: Applikationsoversigt
+    href: frontend/application-overview.md
+  - name: Frontend-opsætning
+    href: frontend/getting-started.md
+  - name: Backend-opsætning
+    href: backend/getting-started.md
+- name: Brugervejledninger
+  items:
+  - name: Brugerforløb
+    href: frontend/user-workflows.md
+  - name: Hurtig reference
+    href: frontend/quick-reference.md
+- name: Funktioner
+  items:
+  - name: Godkendelse
+    href: frontend/authentication.md
+  - name: Internationalisering
+    href: frontend/i18n.md
+- name: Backend
+  items:
+  - name: Struktur
+    href: backend/structural-overview.md
+  - name: API
+    href: backend/API/toc.yml
+  - name: Database
+    href: backend/Database/toc.yml

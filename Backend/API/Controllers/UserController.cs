@@ -6,7 +6,7 @@ namespace API.Controllers
     /// Handles LDAP user queries, active questionnaire access for students and teachers,
     /// and role-specific functionality within the application.
     /// </summary>
-    [Route("api/[controller]")]
+    [Route("[controller]")]
     [ApiController]
     public class UserController(IUserService userService) : ControllerBase
     {

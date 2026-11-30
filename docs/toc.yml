@@ -1,8 +1,14 @@
-- name: Frontend
-  href: ./markdown/frontend/
-- name: Backend
+- name: English
   items:
+  - name: Frontend
+    href: ./markdown/frontend/
   - name: Docs
     href: ./markdown/backend/
   - name: API
     href: api/
+- name: Dansk
+  items:
+  - name: Startside
+    href: da/index.md
+  - name: Dokumentation
+    href: ./markdown/da/

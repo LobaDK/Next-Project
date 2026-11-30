@@ -24,7 +24,7 @@ namespace API.Controllers
     /// All endpoints include comprehensive error handling and security logging.
     /// Tokens are properly validated and refresh tokens are tracked for revocation.
     /// </remarks>
-    [Route("api/[controller]")]
+    [Route("[controller]")]
     [ApiController]
     public class AuthController : ControllerBase
     {
