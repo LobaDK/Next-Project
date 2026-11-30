@@ -29,6 +29,7 @@ DatabaseSettings databaseSettings = ConfigurationBinderService.Bind<DatabaseSett
 JWTSettings jWTSettings = ConfigurationBinderService.Bind<JWTSettings>(builder.Configuration);
 SystemSettings systemSettings = ConfigurationBinderService.Bind<SystemSettings>(builder.Configuration);
 LoggerSettings loggerSettings = ConfigurationBinderService.Bind<LoggerSettings>(builder.Configuration);
+CorsSettings corsSettings = ConfigurationBinderService.Bind<CorsSettings>(builder.Configuration);
 
 Serilog.Core.Logger seriLogger = new LoggerConfiguration().ReadFrom.Configuration(builder.Configuration)
         .CreateLogger();
@@ -184,8 +185,9 @@ if (environment != "Development")
 // CORS
 builder.Services.AddCors(options => {
     options.AddPolicy(name: "AllowedOrigins",
-        policy => {
-            policy.WithOrigins("http://10.0.1.5")
+        policy =>
+        {
+            policy.WithOrigins(corsSettings.AllowedOrigins)
             .AllowAnyHeader()
             .AllowAnyMethod();
         });
