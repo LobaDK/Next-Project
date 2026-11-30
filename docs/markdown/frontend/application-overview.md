@@ -1,5 +1,7 @@
 # Application Overview
 
+**Language:** English | [Dansk](../da/frontend/application-overview.md)
+
 ## Introduction
 
 The NextQuestionnaire application is a questionnaire system designed for educational institutions where both students and teachers answer questions, while administrators manage the questionnaire data without participating in responses.

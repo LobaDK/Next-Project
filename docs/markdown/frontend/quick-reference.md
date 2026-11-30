@@ -1,5 +1,7 @@
 # Quick Reference Guide
 
+**Language:** English | [Dansk](../da/frontend/quick-reference.md)
+
 This guide provides quick access to common tasks and important information for all users of the NextQuestionnaire application.
 
 ## Quick Actions by Role

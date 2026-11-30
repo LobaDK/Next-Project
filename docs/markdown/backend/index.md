@@ -1,5 +1,7 @@
 # NextQuestionnaire Backend Documentation
 
+**Language:** English | [Dansk](../da/backend/index.md)
+
 ## Introduction
 
 Welcome to the NextQuestionnaire Backend documentation. This project provides a comprehensive ASP.NET Core Web API backend solution for managing questionnaires, user authentication, and data persistence. Built with .NET 10, the backend follows modern architectural patterns and provides a robust foundation for questionnaire management applications.

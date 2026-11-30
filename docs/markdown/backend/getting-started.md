@@ -1,5 +1,7 @@
 # Getting Started
 
+**Language:** English | [Dansk](../da/backend/getting-started.md)
+
 This guide will help you set up the NextQuestionnaire Backend project for development, testing, or production deployment. Whether you're a developer, contributor, or end-user, this comprehensive guide covers all the necessary steps.
 
 ## Prerequisites

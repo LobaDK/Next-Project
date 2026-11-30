@@ -1,5 +1,7 @@
 # Questionnaire project
 
+**Language:** English | [Dansk](readme.da.md)
+
 ## Project Overview
 A questionnaire application for students and teachers where users are assigned to answer questionnaires and teachers can compare results.
 
@@ -45,4 +47,12 @@ For detailed configuration options, see [docs/markdown/backend/getting-started.m
 5. Publish the API and configure it as an IIS child application with alias `api` under that site. The frontend calls `/api` on the same origin, so no production API URL override or reverse proxy is needed.
 
 ## Documentation
-Comprehensive API documentation is available using DocFX. The documentation is located in the `docs/` directory and includes detailed information about API endpoints, controllers, DTOs, and project architecture. To view the documentation, navigate to `docs/_site/index.html` after building with DocFX.
+Comprehensive API documentation is available using DocFX. The documentation is located in the `docs/` directory and includes detailed information about API endpoints, controllers, DTOs, and project architecture. Build and serve it locally with:
+
+```bash
+dotnet tool install -g docfx
+docfx docs/docfx.json
+docfx serve docs/_site
+```
+
+The DocFX site includes English and Danish documentation. Use the language links on documentation pages or choose **English** / **Dansk** in the navigation. For Danish setup instructions, see [readme.da.md](readme.da.md).

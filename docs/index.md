@@ -1,5 +1,7 @@
 # NextQuestionnaire Project Documentation
 
+**Language:** English | [Dansk](da/index.md)
+
 ## Introduction
 
 Welcome to the NextQuestionnaire project documentation. This is a full-stack application for managing questionnaires, featuring a modern Angular frontend and a robust ASP.NET Core backend. The application provides a comprehensive solution for creating, managing, and deploying questionnaires with user authentication and data persistence.

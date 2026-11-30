@@ -1,5 +1,7 @@
 # Frontend Documentation
 
+**Language:** English | [Dansk](../da/frontend/index.md)
+
 ## Project Overview
 
 The NextQuestionnaire frontend is a modern Angular application that provides an intuitive interface for managing questionnaires. Built with Angular and styled with Tailwind CSS, it offers a responsive and user-friendly experience for both administrators and end users.
