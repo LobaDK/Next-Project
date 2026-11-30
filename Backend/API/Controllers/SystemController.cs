@@ -9,7 +9,7 @@ namespace API.Controllers
     /// and monitoring capabilities that are typically used by infrastructure components
     /// such as load balancers, container orchestrators, and monitoring systems.
     /// </remarks>
-    [Route("api/[controller]")]
+    [Route("[controller]")]
     [ApiController]
     public class SystemController(IApplicationLogRepository ApplicationLogsRepository, ISystemControllerService systemControllerService) : ControllerBase
     {

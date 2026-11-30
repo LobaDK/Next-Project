@@ -1,5 +1,7 @@
 # Frontend Documentation
 
+**Language:** English | [Dansk](../da/frontend/index.md)
+
 ## Project Overview
 
 The NextQuestionnaire frontend is a modern Angular application that provides an intuitive interface for managing questionnaires. Built with Angular and styled with Tailwind CSS, it offers a responsive and user-friendly experience for both administrators and end users.
@@ -65,10 +67,12 @@ The application supports multiple languages with translation files located in th
 ### Development Configuration
 
 #### API and Proxy Setup
-During development, the API URL is configured through environment files. When using a proxy, the URL in API calls is replaced by the proxy's URL:
+During development, the frontend calls the relative `/api` path. The Angular development proxy strips that prefix and forwards requests to the API root:
 
-- Original URL: `http://localhost:4200/api`
-- Proxy URL: `http://127.0.0.1:8000/api/`
+- Frontend request: `http://localhost:4200/api/active-questionnaire`
+- Proxy target: `https://127.0.0.1:7135/active-questionnaire`
+
+In production, IIS hosts the frontend at the website root and the API as a nested application with alias `api`.
 
 ## Technology Stack
 

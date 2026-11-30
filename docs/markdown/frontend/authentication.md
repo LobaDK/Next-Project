@@ -1,5 +1,7 @@
 # Authentication System
 
+**Language:** English | [Dansk](../da/frontend/authentication.md)
+
 ## Overview
 
 The NextQuestionnaire frontend implements JWT-based authentication.

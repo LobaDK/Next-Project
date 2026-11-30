@@ -1,8 +1,10 @@
 # NextQuestionnaire Backend Documentation
 
+**Language:** English | [Dansk](../da/backend/index.md)
+
 ## Introduction
 
-Welcome to the NextQuestionnaire Backend documentation. This project provides a comprehensive ASP.NET Core Web API backend solution for managing questionnaires, user authentication, and data persistence. Built with .NET 8, the backend follows modern architectural patterns and provides a robust foundation for questionnaire management applications.
+Welcome to the NextQuestionnaire Backend documentation. This project provides a comprehensive ASP.NET Core Web API backend solution for managing questionnaires, user authentication, and data persistence. Built with .NET 10, the backend follows modern architectural patterns and provides a robust foundation for questionnaire management applications.
 
 ## Project Overview
 
@@ -93,7 +95,7 @@ Comprehensive test suite covering:
 
 ## Technology Stack
 
-- **.NET 8**: Latest .NET framework with enhanced performance
+- **.NET 10**: Latest .NET framework with enhanced performance
 - **ASP.NET Core 8**: Modern web framework for building APIs
 - **Entity Framework Core 9**: Object-relational mapping (ORM)
 - **SQL Server**: Primary database engine

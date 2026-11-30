@@ -1,0 +1,20 @@
+- name: Kom godt i gang
+  items:
+  - name: Teknisk oversigt
+    href: index.md
+  - name: Applikationsoversigt
+    href: application-overview.md
+  - name: Udviklingsopsætning
+    href: getting-started.md
+- name: Brugervejledninger
+  items:
+  - name: Brugerforløb
+    href: user-workflows.md
+  - name: Hurtig reference
+    href: quick-reference.md
+- name: Funktioner
+  items:
+  - name: Godkendelse
+    href: authentication.md
+  - name: Internationalisering
+    href: i18n.md

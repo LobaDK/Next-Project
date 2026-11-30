@@ -1,5 +1,7 @@
 # NextQuestionnaire Project Documentation
 
+**Language:** English | [Dansk](da/index.md)
+
 ## Introduction
 
 Welcome to the NextQuestionnaire project documentation. This is a full-stack application for managing questionnaires, featuring a modern Angular frontend and a robust ASP.NET Core backend. The application provides a comprehensive solution for creating, managing, and deploying questionnaires with user authentication and data persistence.
@@ -16,7 +18,7 @@ A modern, responsive web application built with Angular that provides:
 - Mobile-responsive design
 
 ### ⚙️ Backend (ASP.NET Core)
-A robust API backend built with .NET 8 that handles:
+A robust API backend built with .NET 10 that handles:
 - **Questionnaire Management**: Create, manage, and deploy questionnaires with flexible templates
 - **User Authentication & Authorization**: LDAP-based authentication with JWT token management
 - **Comprehensive Logging**: Multi-target logging system (file, database, console)
@@ -31,7 +33,7 @@ A robust API backend built with .NET 8 that handles:
 - **TypeScript**: Type-safe JavaScript development
 
 ### Backend
-- **.NET 8**: Latest .NET framework with enhanced performance
+- **.NET 10**: Latest .NET framework with enhanced performance
 - **ASP.NET Core 8**: Modern web framework for building APIs
 - **Entity Framework Core 9**: Object-relational mapping (ORM)
 - **SQL Server**: Primary database engine

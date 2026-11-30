@@ -1,0 +1,15 @@
+items:
+- name: Kom godt i gang
+  items:
+  - name: Introduktion
+    href: index.md
+  - name: Kom godt i gang
+    href: getting-started.md
+- name: Grundlæggende
+  items:
+  - name: Strukturel oversigt
+    href: structural-overview.md
+  - name: API
+    href: API/toc.yml
+  - name: Database
+    href: Database/toc.yml

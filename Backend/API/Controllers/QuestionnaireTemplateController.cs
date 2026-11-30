@@ -15,7 +15,7 @@ namespace API.Controllers
     /// All endpoints require admin-level authorization using AccessToken authentication.
     /// The controller uses keyset pagination for efficient handling of large datasets.
     /// </remarks>
-    [Route("api/[controller]")]
+    [Route("[controller]")]
     [ApiController]
     public class QuestionnaireTemplateController : ControllerBase
     {

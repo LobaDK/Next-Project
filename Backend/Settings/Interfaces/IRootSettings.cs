@@ -10,4 +10,5 @@ public interface IRootSettings
     public LDAPSettings LDAP { get; set; }
     public LoggerSettings Logging { get; set; }
     public SystemSettings System { get; set; }
+    public CorsSettings CORS { get; set; }
 }
