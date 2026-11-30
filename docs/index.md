@@ -16,7 +16,7 @@ A modern, responsive web application built with Angular that provides:
 - Mobile-responsive design
 
 ### ⚙️ Backend (ASP.NET Core)
-A robust API backend built with .NET 8 that handles:
+A robust API backend built with .NET 10 that handles:
 - **Questionnaire Management**: Create, manage, and deploy questionnaires with flexible templates
 - **User Authentication & Authorization**: LDAP-based authentication with JWT token management
 - **Comprehensive Logging**: Multi-target logging system (file, database, console)
@@ -31,7 +31,7 @@ A robust API backend built with .NET 8 that handles:
 - **TypeScript**: Type-safe JavaScript development
 
 ### Backend
-- **.NET 8**: Latest .NET framework with enhanced performance
+- **.NET 10**: Latest .NET framework with enhanced performance
 - **ASP.NET Core 8**: Modern web framework for building APIs
 - **Entity Framework Core 9**: Object-relational mapping (ORM)
 - **SQL Server**: Primary database engine

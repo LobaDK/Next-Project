@@ -634,7 +634,7 @@ namespace API.Controllers;
 /// All endpoints require authentication, with admin-level authorization
 /// required for create, update, and delete operations.
 /// </remarks>
-[Route("api/[controller]")]
+[Route("[controller]")]
 [ApiController]
 [Authorize(AuthenticationSchemes = "AccessToken")]
 public class BookController : ControllerBase
@@ -822,6 +822,7 @@ public class BookController : ControllerBase
     }
 }
 ```
+The API uses app-relative controller routes. During local development, call the API directly at its root (for example, `/book`). When hosted under IIS as an application with alias `api`, IIS supplies the `/api` prefix externally (for example, `/api/book`).
 
 ## Step 6: Register the Service
 

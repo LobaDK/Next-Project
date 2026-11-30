@@ -42,8 +42,10 @@ The JWT token is stored in **local storage** and is typically retrieved using a 
 ## API and Proxy Configuration
 During development, the API URL is sourced from `environment.ts` or `environment.development.ts`. When using a proxy, the URL in API calls is replaced by the proxy's URL. For example:
 
-- Original URL: `http://localhost:4200/api`
-- Proxy URL: `http://127.0.0.1:8000/api/`
+- Frontend request: `http://localhost:4200/api/active-questionnaire`
+- Development proxy target: `https://127.0.0.1:7135/active-questionnaire` (the proxy strips `/api`)
+
+In production, configure IIS with the Angular frontend at the website root and the ASP.NET Core API as a child application with alias `api`. The frontend calls the relative `/api` URL, and IIS provides that application path. No IIS reverse proxy is needed.
 
 ## i18n Translation
 The project also uses **i18n** for translations, with string resources located inside the **assets** directory.

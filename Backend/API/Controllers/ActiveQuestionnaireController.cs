@@ -22,7 +22,7 @@ namespace API.Controllers
     /// All endpoints require authentication via AccessToken scheme.
     /// Different authorization policies are applied based on user roles (Admin, Teacher, Student).
     /// </remarks>
-    [Route("api/[controller]")]
+    [Route("[controller]")]
     [ApiController]
     public class ActiveQuestionnaireController : ControllerBase
     {

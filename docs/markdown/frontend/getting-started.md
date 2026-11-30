@@ -37,7 +37,7 @@ The application can use mock services for development by setting the `useMock` f
 export const environment = {
     production: false,
     useMock: true,  // Use mock services instead of real API
-    apiUrl: "http://localhost:4200/api"
+    apiUrl: "/api"
 };
 ```
 
@@ -50,7 +50,7 @@ When `useMock: true`, providers in `app.config.ts` automatically switch to mock 
 **NOTE**: Since it changes when running it, outdated mock files that is not updated can give unknown errors.
 
 ### API Proxy
-For backend integration with real services and (`useMock: false`), the proxy automatically redirects `/api` calls to `https://127.0.0.1:7135`:
+For backend integration with real services and (`useMock: false`), the development proxy forwards `/api` requests to `https://127.0.0.1:7135` and removes the `/api` prefix. The API runs at its root during local development, while IIS supplies `/api` as the application's path in production.
 
 ```bash
 ng serve --configuration development
@@ -71,41 +71,21 @@ ng build --configuration production
 **Production build features:**
 - Optimized bundles with minification
 - Dead code elimination
-- Output files in `dist/frontend-proj/`
+- Output files in `dist/browser/`
 - Bundle size limits: 500KB warning, 1MB error for initial bundle
 
 
 ### Deployment
-After successful production build, deploy the `dist/frontend-proj/` folder to your web server.
+After a successful production build, deploy the contents of `dist/browser/` to the frontend website's IIS root.
 
 **For IIS Deployment:**
-Angular requires a web server configuration file to handle client-side routing correctly. Place a `web.config` file in the `dist/frontend-proj/` folder:
+Angular requires the included `src/web.config` (copied into the build output) to handle client-side routing. Install IIS URL Rewrite and deploy that file with the frontend. Configure the API as a nested IIS application with alias `api` under the frontend site; point it at the API's `dotnet publish` output. The frontend and API then share one origin, for example `https://questionnaire.domain.com` and `https://questionnaire.domain.com/api`.
 
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<configuration>
-  <system.webServer>
-    <rewrite>
-      <rules>
-        <rule name="Angular Routes" stopProcessing="true">
-          <match url=".*" />
-          <conditions logicalGrouping="MatchAll">
-            <add input="{REQUEST_FILENAME}" matchType="IsFile" negate="true" />
-            <add input="{REQUEST_FILENAME}" matchType="IsDirectory" negate="true" />
-          </conditions>
-          <action type="Rewrite" url="/index.html" />
-        </rule>
-      </rules>
-    </rewrite>
-  </system.webServer>
-</configuration>
-```
-
-This also requires the use of IIS modules with URL Rewrite
+The frontend IIS rewrite excludes `/api` requests so they reach the child application. No reverse proxy rule is required.
 
 ## Common Issues
 
 - **Port 4200 in use**: Use `ng serve --port 4201`
-- **Proxy errors**: Ensure backend is running on `https://127.0.0.1:7135`
+- **Proxy errors**: Ensure backend is running on `https://127.0.0.1:7135`; the development proxy removes `/api` before forwarding.
 - **Build failures**: Check TypeScript errors with `npx tsc --noEmit`
 - **Bundle size warnings**: Review and optimize large dependencies
