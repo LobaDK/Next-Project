@@ -51,7 +51,7 @@ Se den [detaljerede backend-opsætningsvejledning](docs/markdown/da/backend/gett
 2. Installer afhængigheder: `npm install`
 3. Byg projektet: `ng build --configuration production`
 4. Kopiér indholdet af `dist/browser/` til IIS-webstedets rod.
-5. Udgiv API'et, og konfigurér det som en underordnet IIS-applikation med aliaset `api` under webstedet. Frontenden bruger samme origin via `/api`; der kræves ingen produktions-URL-override eller reverse proxy.
+5. Udgiv API'et, og konfigurér det som en underordnet IIS-applikation med aliaset `api` under webstedet. Giv `IIS AppPool\<pool name>` (erstat `<pool name>` med API-applikationens poolnavn) læse- og skriverettigheder (Modify) til API'ets publiceringsmappe. Frontenden bruger samme origin via `/api`; der kræves ingen produktions-URL-override eller reverse proxy.
 
 Se den [detaljerede frontend-opsætningsvejledning](docs/markdown/da/frontend/getting-started.md).
 
