@@ -13,4 +13,5 @@ public class RootSettings : Base, IRootSettings
     public LDAPSettings LDAP { get; set; } = new();
     public LoggerSettings Logging { get; set; } = new();
     public SystemSettings System { get; set; } = new();
+    public CorsSettings CORS { get; set; } = new();
 }
