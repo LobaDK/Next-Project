@@ -340,7 +340,7 @@ https://questionnaire.domain.com/api/    -> ASP.NET Core API (child application)
 3. **Byg frontend** fra `angular-src` med `npm ci` og `npm run build -- --configuration production`. Kopiér indholdet af `dist/browser/` til en separat frontendmappe.
 4. **Opret IIS-webstedet:** Peg webstedets rod på frontendmappen, og konfigurer dets HTTPS-binding/certifikat til `questionnaire.domain.com`.
 5. **Tilføj API-underapplikationen:** Tilføj en applikation med aliaset `api` under frontendwebstedet i IIS Manager, og peg den på API'ets publiceringsmappe. Tildel en separat application pool, der er konfigureret til **No Managed Code**. Konfigurer ikke en reverse proxy; IIS-applikationens indlejring leverer URL-præfikset `/api`.
-6. **Konfigurer API'et:** Angiv `ASPNETCORE_ENVIRONMENT` til `Production` for API-applikationen, konfigurer dens `config.json` i publiceringsmappen, og giv app-pool-identiteten adgang til nødvendige filer og tjenester.
+6. **Konfigurer API'et:** Angiv `ASPNETCORE_ENVIRONMENT` til `Production` for API-applikationen, og konfigurer dens `config.json` i publiceringsmappen. Giv kontoen `IIS AppPool\<pool name>` **læse- og skriverettigheder** (Modify) til API'ets publiceringsmappe via mappens sikkerhedsindstillinger i Windows; erstat `<pool name>` med navnet på API-applikationens application pool. Giv også app-pool-identiteten adgang til andre nødvendige filer og tjenester.
 
 Frontendens `src/web.config` omskriver Angular-ruter til `index.html`, mens `/api`-anmodninger sendes videre til den indlejrede applikation. API'ets controllere bruger applikationsrelative ruter, så IIS eksponerer dem under underapplikationens sti `/api`. API'ets interne rute `/system/health` er f.eks. tilgængelig eksternt på `/api/system/health`.
 

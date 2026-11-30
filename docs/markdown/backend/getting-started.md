@@ -341,7 +341,7 @@ https://questionnaire.domain.com/api/    -> ASP.NET Core API (child application)
 3. **Build the frontend** from `angular-src` with `npm ci` and `npm run build -- --configuration production`. Copy the contents of `dist/browser/` into a separate frontend folder.
 4. **Create the IIS site:** Point the site root at the frontend folder and configure its HTTPS binding/certificate for `questionnaire.domain.com`.
 5. **Add the API child application:** In IIS Manager, add an application with alias `api` under the frontend site and point it at the API publish folder. Assign a separate application pool configured for **No Managed Code**. Do not configure a reverse proxy; IIS application nesting supplies the `/api` URL prefix.
-6. **Configure the API:** Set `ASPNETCORE_ENVIRONMENT` to `Production` for the API application, configure its `config.json` in the publish folder, and grant the app-pool identity access to required files and services.
+6. **Configure the API:** Set `ASPNETCORE_ENVIRONMENT` to `Production` for the API application and configure its `config.json` in the publish folder. In the API publish folder's Windows security settings, grant **Read and Write** (Modify) permissions to `IIS AppPool\<pool name>`, replacing `<pool name>` with the name of the API application's application pool. Also grant the app-pool identity access to any other required files and services.
 
 The frontend's `src/web.config` rewrites Angular routes to `index.html` while leaving `/api` requests for the nested application. The API's controllers use app-relative routes, so IIS exposes them under the child application's `/api` path. For example, the API's internal `/system/health` route is available externally at `/api/system/health`.
 

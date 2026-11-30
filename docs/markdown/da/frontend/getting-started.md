@@ -87,7 +87,7 @@ Efter et vellykket produktionsbuild skal indholdet af `dist/browser/` placeres i
 
 Angular bruger den medfølgende `src/web.config` (kopieres til buildmappen) til klientbaseret ruteføring. Installer IIS URL Rewrite, og udrul filen sammen med frontenden. Konfigurer API'et som en underordnet IIS-applikation med aliaset `api` under frontend-webstedet, og peg den på API'ets `dotnet publish`-output. Frontend og API deler dermed samme origin, for eksempel `https://questionnaire.domain.com` og `https://questionnaire.domain.com/api`.
 
-Frontendens IIS-regel udelader `/api`-forespørgsler, så de når den underordnede applikation. Der kræves ingen reverse proxy-regel.
+Frontendens IIS-regel udelader `/api`-forespørgsler, så de når den underordnede applikation. Der kræves ingen reverse proxy-regel. Sørg for, at API-applikationens app-pool-identitet (`IIS AppPool\<pool name>`) har læse- og skriverettigheder (Modify) til API'ets publiceringsmappe; se [backendens IIS-vejledning](../backend/getting-started.md#iis-udrulning-windows).
 
 ## Almindelige problemer
 
