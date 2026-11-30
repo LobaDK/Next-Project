@@ -44,7 +44,7 @@ For detailed configuration options, see [docs/markdown/backend/getting-started.m
 2. Install dependencies: `npm install`  
 3. Build the project: `ng build --configuration production`
 4. Copy the contents of `dist/browser/` to the IIS website root.
-5. Publish the API and configure it as an IIS child application with alias `api` under that site. The frontend calls `/api` on the same origin, so no production API URL override or reverse proxy is needed.
+5. Publish the API and configure it as an IIS child application with alias `api` under that site. Grant `IIS AppPool\<pool name>` (replace `<pool name>` with the API application's pool name) Read and Write (Modify) permissions on the API publish folder. The frontend calls `/api` on the same origin, so no production API URL override or reverse proxy is needed.
 
 ## Documentation
 Comprehensive API documentation is available using DocFX. The documentation is located in the `docs/` directory and includes detailed information about API endpoints, controllers, DTOs, and project architecture. Build and serve it locally with:
