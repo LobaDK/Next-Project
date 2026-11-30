@@ -1,7 +1,11 @@
 
 namespace API.Services;
 
-public class SystemControllerService(IConfiguration configuration, ILogger<SystemControllerService> logger, IHostApplicationLifetime hostApplicationLifetime) : ISystemControllerService
+public class SystemControllerService(
+    IConfiguration configuration,
+    ILogger<SystemControllerService> logger,
+    IHostApplicationLifetime hostApplicationLifetime,
+    IMaintenanceMonitor maintenanceMonitor) : ISystemControllerService
 {
     private readonly RootSettings _RootSettings = ConfigurationBinderService.Bind<RootSettings>(configuration);
     private readonly IConfiguration _Configuration = configuration;
@@ -9,6 +13,7 @@ public class SystemControllerService(IConfiguration configuration, ILogger<Syste
     private readonly ILogger<ISystemControllerService> _Logger = logger;
     private readonly JsonSerializerOptions _SerializerOptions = JsonSerializerUtility.ConfigureJsonSerializerSettings();
     private readonly IHostApplicationLifetime _HostApplicationLifetime = hostApplicationLifetime;
+    private readonly IMaintenanceMonitor _maintenanceMonitor = maintenanceMonitor;
 
     public bool StopServer()
     {
@@ -154,6 +159,8 @@ public class SystemControllerService(IConfiguration configuration, ILogger<Syste
             {
                 Host = _RootSettings.LDAP.Host,
                 Port = _RootSettings.LDAP.Port,
+                SSLPort = _RootSettings.LDAP.SSLPort,
+                UseSSL = _RootSettings.LDAP.UseSSL,
                 FQDN = _RootSettings.LDAP.FQDN,
                 BaseDN = _RootSettings.LDAP.BaseDN,
                 SA = _RootSettings.LDAP.SA,
@@ -162,6 +169,8 @@ public class SystemControllerService(IConfiguration configuration, ILogger<Syste
             },
             System = new SystemSettingsFetchResponse()
             {
+                AdminUsername = _RootSettings.System.AdminUsername,
+                AdminPassword = _RootSettings.System.AdminPassword,
                 ListenIP = _RootSettings.System.ListenIP,
                 HttpPort = _RootSettings.System.HttpPort,
                 HttpsPort = _RootSettings.System.HttpsPort,
@@ -189,7 +198,7 @@ public class SystemControllerService(IConfiguration configuration, ILogger<Syste
     /// </remarks>
     public SettingsSchema GetSettingsSchema()
     {
-        return new SettingsSchema()
+        var schema = new SettingsSchema()
         {
             Database = new DatabaseSettingsSchema()
             {
@@ -197,7 +206,8 @@ public class SystemControllerService(IConfiguration configuration, ILogger<Syste
                 {
                     Required = IsPropertyRequired(typeof(DatabaseSettings).GetProperty(nameof(_RootSettings.Database.ConnectionString))!),
                     Type = GetSchemaType(_RootSettings.Database.ConnectionString),
-                    Description = GetPropertyDescription(typeof(DatabaseSettings).GetProperty(nameof(_RootSettings.Database.ConnectionString))!)
+                    Description = GetPropertyDescription(typeof(DatabaseSettings).GetProperty(nameof(_RootSettings.Database.ConnectionString))!),
+                    IsSecret = true
                 }
             },
             JWT = new JWTSettingsSchema()
@@ -257,6 +267,13 @@ public class SystemControllerService(IConfiguration configuration, ILogger<Syste
                     Description = GetPropertyDescription(typeof(LDAPSettings).GetProperty(nameof(_RootSettings.LDAP.Port))!),
                     DefaultValue = GetDefaultValue(typeof(LDAPSettings).GetProperty(nameof(_RootSettings.LDAP.Port))!, _DefaultSettings.LDAP)
                 },
+                SSLPort = new SSLPortSchema()
+                {
+                    Required = IsPropertyRequired(typeof(LDAPSettings).GetProperty(nameof(_RootSettings.LDAP.SSLPort))!),
+                    Type = GetSchemaType(_RootSettings.LDAP.SSLPort),
+                    Description = GetPropertyDescription(typeof(LDAPSettings).GetProperty(nameof(_RootSettings.LDAP.SSLPort))!),
+                    DefaultValue = GetDefaultValue(typeof(LDAPSettings).GetProperty(nameof(_RootSettings.LDAP.SSLPort))!, _DefaultSettings.LDAP)
+                },
                 FQDN = new FQDNSchema()
                 {
                     Required = IsPropertyRequired(typeof(LDAPSettings).GetProperty(nameof(_RootSettings.LDAP.FQDN))!),
@@ -269,7 +286,7 @@ public class SystemControllerService(IConfiguration configuration, ILogger<Syste
                     Type = GetSchemaType(_RootSettings.LDAP.BaseDN),
                     Description = GetPropertyDescription(typeof(LDAPSettings).GetProperty(nameof(_RootSettings.LDAP.BaseDN))!)
                 },
-                SAUsername = new SAUsernameSchema()
+                SA = new SASchema()
                 {
                     Required = IsPropertyRequired(typeof(LDAPSettings).GetProperty(nameof(_RootSettings.LDAP.SA))!),
                     Type = GetSchemaType(_RootSettings.LDAP.SA),
@@ -291,6 +308,18 @@ public class SystemControllerService(IConfiguration configuration, ILogger<Syste
             },
             System = new SystemSettingsSchema()
             {
+                AdminUsername = new AdminUsername()
+                {
+                    Required = IsPropertyRequired(typeof(SystemSettings).GetProperty(nameof(_RootSettings.System.AdminUsername))!),
+                    Type = GetSchemaType(_RootSettings.System.AdminUsername),
+                    Description = GetPropertyDescription(typeof(SystemSettings).GetProperty(nameof(_RootSettings.System.AdminUsername))!)
+                },
+                AdminPassword = new AdminPassword()
+                {
+                    Required = IsPropertyRequired(typeof(SystemSettings).GetProperty(nameof(_RootSettings.System.AdminPassword))!),
+                    Type = GetSchemaType(_RootSettings.System.AdminPassword),
+                    Description = GetPropertyDescription(typeof(SystemSettings).GetProperty(nameof(_RootSettings.System.AdminPassword))!)
+                },
                 ListenIP = new ListenIPSchema()
                 {
                     Required = IsPropertyRequired(typeof(SystemSettings).GetProperty(nameof(_RootSettings.System.ListenIP))!),
@@ -323,6 +352,33 @@ public class SystemControllerService(IConfiguration configuration, ILogger<Syste
                 }
             }
         };
+
+        ApplySecretFlags(schema);
+        return schema;
+    }
+
+    private static void ApplySecretFlags(SettingsSchema schema)
+    {
+        foreach (PropertyInfo sectionProperty in typeof(SettingsSchema).GetProperties(BindingFlags.Public | BindingFlags.Instance))
+        {
+            object? sectionValue = sectionProperty.GetValue(schema);
+            if (sectionValue == null) continue;
+
+            foreach (PropertyInfo fieldProperty in sectionValue.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
+            {
+                object? fieldSchemaValue = fieldProperty.GetValue(sectionValue);
+                if (fieldSchemaValue is SettingsSchemaBase fieldSchema)
+                {
+                    fieldSchema.IsSecret = fieldSchema.IsSecret || IsSecretFieldName(fieldProperty.Name);
+                }
+            }
+        }
+    }
+
+    private static bool IsSecretFieldName(string fieldName)
+    {
+        string normalized = fieldName.ToLowerInvariant();
+        return normalized.Contains("secret") || normalized.Contains("password");
     }
 
     /// <summary>
@@ -391,6 +447,66 @@ public class SystemControllerService(IConfiguration configuration, ILogger<Syste
         }
     }
 
+    /// <summary>
+    /// Determines whether the system is currently operating in maintenance mode.
+    /// </summary>
+    /// <returns>
+    /// <c>true</c> when maintenance mode is enabled; otherwise, <c>false</c>.
+    /// </returns>
+    public bool IsSystemUnderMaintenance()
+    {
+        return _maintenanceMonitor.IsMaintenanceEnabled;
+    }
+
+    /// <summary>
+    /// Retrieves the current maintenance mode reason.
+    /// </summary>
+    /// <returns>
+    /// The maintenance reason text when set; otherwise, an empty string.
+    /// </returns>
+    public string GetMaintenanceReason()
+    {
+        return _maintenanceMonitor.Reason;
+    }
+
+    /// <summary>
+    /// Sets or clears the maintenance mode reason.
+    /// </summary>
+    /// <param name="reason">The maintenance reason. If null or whitespace, the reason is cleared.</param>
+    public void SetMaintenanceReason(string? reason)
+    {
+        var normalizedReason = reason?.Trim();
+
+        if (string.IsNullOrWhiteSpace(normalizedReason))
+        {
+            _maintenanceMonitor.ClearMaintenanceReason();
+            return;
+        }
+
+        _maintenanceMonitor.SetMaintenanceReason(normalizedReason);
+    }
+
+    /// <summary>
+    /// Enables or disables maintenance mode for the running system.
+    /// </summary>
+    /// <param name="enabled">
+    /// <c>true</c> to enable maintenance mode; <c>false</c> to disable it.
+    /// </param>
+    /// <remarks>
+    /// Disabling maintenance mode forces an immediate shutdown of any active maintenance window.
+    /// </remarks>
+    public void SetMaintenanceMode(bool enabled)
+    {
+        if (enabled)
+        {
+            _maintenanceMonitor.EnableMaintenance();
+        }
+        else
+        {
+            _maintenanceMonitor.DisableMaintenance(true);
+        }
+    }
+
     private static PatchSettingsRequest PatchSettings(RootSettings current, PatchSettingsRequest updates)
     {
         var result = new PatchSettingsRequest
@@ -413,6 +529,7 @@ public class SystemControllerService(IConfiguration configuration, ILogger<Syste
             {
                 Host = updates.LDAP?.Host ?? current.LDAP.Host,
                 Port = updates.LDAP?.Port ?? current.LDAP.Port,
+                SSLPort = updates.LDAP?.SSLPort ?? current.LDAP.SSLPort,
                 FQDN = updates.LDAP?.FQDN ?? current.LDAP.FQDN,
                 BaseDN = updates.LDAP?.BaseDN ?? current.LDAP.BaseDN,
                 SA = updates.LDAP?.SA ?? current.LDAP.SA,

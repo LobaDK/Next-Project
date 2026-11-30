@@ -654,4 +654,3 @@ export class ResultHistoryComponent implements OnInit {
 
 }
 
-

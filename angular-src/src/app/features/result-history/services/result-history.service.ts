@@ -160,3 +160,4 @@ export class ResultHistoryService {
     return this.apiService.get<any>(url);
   }
 }
+
