@@ -83,7 +83,7 @@ After a successful production build, deploy the contents of `dist/browser/` to t
 **For IIS Deployment:**
 Angular requires the included `src/web.config` (copied into the build output) to handle client-side routing. Install IIS URL Rewrite and deploy that file with the frontend. Configure the API as a nested IIS application with alias `api` under the frontend site; point it at the API's `dotnet publish` output. The frontend and API then share one origin, for example `https://questionnaire.domain.com` and `https://questionnaire.domain.com/api`.
 
-The frontend IIS rewrite excludes `/api` requests so they reach the child application. No reverse proxy rule is required.
+The frontend IIS rewrite excludes `/api` requests so they reach the child application. No reverse proxy rule is required. Ensure the API application's app-pool identity (`IIS AppPool\<pool name>`) has Read and Write (Modify) permissions on the API publish folder; see the [backend IIS deployment instructions](../backend/getting-started.md#iis-deployment-windows).
 
 ## Common Issues
 
